@@ -12,6 +12,7 @@ import { serialize } from 'next-mdx-remote/serialize';
 import { MDXRemote, MDXRemoteSerializeResult } from 'next-mdx-remote';
 import { GetStaticProps } from 'next';
 import Link from 'next/link';
+import ShareButtons from '../../components/ShareButtons';
 import cx from 'classnames';
 import { ArrowLeft, Heart } from 'react-feather';
 import { Avatar, useToasts } from '@geist-ui/core';
@@ -220,6 +221,14 @@ export default function (props: PageProps) {
             </Avatar.Group>
           </div>
         </div>}
+
+        <div className="mt-8 flex items-center gap-4">
+          <p className="text-[#C9A7A7] font-extrabold text-sm">分享文章</p>
+          <ShareButtons
+            url={`https://yual.in/posts/${post.slug}`}
+            title={post.title}
+          />
+        </div>
       </div>
 
       <div className="w-full py-16 bg-zinc-50">
