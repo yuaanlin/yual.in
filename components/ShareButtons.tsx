@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Facebook, Linkedin, Link as LinkIcon, Check } from 'react-feather';
 import LineIcon from './LineIcon';
 
@@ -15,6 +15,11 @@ function XIcon({ size }: { size: number }) {
 
 function ShareButtons({ url, title }: Props) {
   const [copied, setCopied] = useState(false);
+  const [canShare, setCanShare] = useState(false);
+
+  useEffect(() => {
+    setCanShare(typeof navigator !== 'undefined' && !!navigator.share);
+  }, []);
 
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
@@ -83,7 +88,7 @@ function ShareButtons({ url, title }: Props) {
       title="複製連結">
       {copied ? <Check size={18} /> : <LinkIcon size={18} />}
     </button>
-    {typeof navigator !== 'undefined' && navigator.share && <button
+    {canShare && <button
       onClick={handleNativeShare}
       className={buttonClass}
       title="更多分享選項">
