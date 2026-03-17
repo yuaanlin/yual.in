@@ -39,3 +39,24 @@ yarn-error.log*
 
 .idea
 .cache
+# autopilot 安全排除
+.env.*
+token.json
+credentials.json
+client_secret.json
+.auth_secret
+*.key
+*.db
+*.db-wal
+*.db-shm
+id_rsa
+id_ed25519
+*.p12
+*.pfx
+.npmrc
+.pypirc
+*.keystore
+*.jks
+service-account.json
+.gcp-credentials.json
+kubeconfig

@@ -14,6 +14,7 @@ import { GetStaticProps } from 'next';
 import Link from 'next/link';
 import cx from 'classnames';
 import { ArrowLeft, Heart } from 'react-feather';
+import ShareButtons from '../../components/ShareButtons';
 import { Avatar, useToasts } from '@geist-ui/core';
 import Image from 'next/image';
 import { ObjectId } from 'mongodb';
@@ -220,6 +221,13 @@ export default function (props: PageProps) {
             </Avatar.Group>
           </div>
         </div>}
+
+        <div className="mt-8">
+          <ShareButtons
+            url={`https://yual.in/posts/${post.slug}`}
+            title={post.title}
+          />
+        </div>
       </div>
 
       <div className="w-full py-16 bg-zinc-50">
